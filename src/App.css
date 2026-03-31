@@ -1,0 +1,229 @@
+/* ===== APP LAYOUT ===== */
+.app-scene {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Green grass texture background */
+.grass-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #3A8C2A;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, #4CAF3A 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, #2D7020 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 20%, #55C040 0%, transparent 40%),
+    radial-gradient(ellipse at 30% 80%, #2A6A18 0%, transparent 40%);
+  background-size: cover;
+}
+
+/* Grass texture overlay */
+.grass-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M10 55 Q12 40 8 30 Q6 20 10 10' stroke='%2348A030' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3Cpath d='M20 55 Q24 38 18 25' stroke='%2356B038' stroke-width='1' fill='none' opacity='0.25'/%3E%3Cpath d='M35 55 Q32 42 38 30 Q40 20 35 12' stroke='%2340902A' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3Cpath d='M50 55 Q54 40 48 28' stroke='%234AA030' stroke-width='1' fill='none' opacity='0.25'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  opacity: 0.6;
+}
+
+/* ===== TABLET FRAME ===== */
+.tablet-frame {
+  position: relative;
+  z-index: 1;
+  background: #2a2a2a;
+  border-radius: 28px;
+  border: 12px solid #111;
+  box-shadow:
+    0 0 0 2px #333,
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px #444;
+  overflow: hidden;
+  width: min(900px, 92vw);
+  max-height: min(680px, 90vh);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== COLUMN HEADERS ===== */
+.col-headers {
+  display: flex;
+  flex-direction: row;
+  background: #1a1a1a;
+  border-bottom: 2px solid #111;
+}
+
+.col-header {
+  flex: 1;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-right: 2px solid #111;
+}
+
+.col-header-side {
+  width: 180px;
+  flex-shrink: 0;
+  background: #d0d0d0;
+}
+
+/* ===== GAME BODY ===== */
+.game-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ===== SLOT GRID ===== */
+.slot-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== SIDE PANEL ===== */
+.side-panel {
+  width: 180px;
+  flex-shrink: 0;
+  background: #c8c8c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid #999;
+}
+
+.side-panel-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px 16px;
+  gap: 12px;
+}
+
+.spin-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 8px 20px;
+  border: 2px solid #333;
+}
+
+.spin-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.spin-number {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+.side-hint {
+  font-size: 12px;
+  color: #555;
+  text-align: center;
+  line-height: 1.4;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+
+/* ===== START BUTTON ===== */
+.start-button {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #FF7070, #E03030);
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 6px 20px rgba(224, 48, 48, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+  user-select: none;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 10px 28px rgba(224, 48, 48, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.start-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    0 2px 8px rgba(224, 48, 48, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.start-button-spinning {
+  background: radial-gradient(circle at 38% 38%, #FF9090, #CC2020);
+  animation: spinPulse 0.6s ease-in-out infinite alternate;
+  cursor: not-allowed;
+}
+
+@keyframes spinPulse {
+  from { transform: scale(0.97); box-shadow: 0 4px 12px rgba(224, 48, 48, 0.4); }
+  to   { transform: scale(1.03); box-shadow: 0 8px 24px rgba(224, 48, 48, 0.6); }
+}
+
+/* Tablet side button nub */
+.tablet-frame::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 35%;
+  width: 6px;
+  height: 50px;
+  background: #222;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .tablet-frame {
+    border-radius: 16px;
+    border-width: 8px;
+  }
+
+  .col-header-side,
+  .side-panel {
+    width: 120px;
+  }
+
+  .start-button {
+    width: 70px;
+    height: 70px;
+    font-size: 16px;
+  }
+}
